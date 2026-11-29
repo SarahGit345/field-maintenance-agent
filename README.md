@@ -2,7 +2,7 @@
 
 An AI agent that watches oil & gas field equipment sensors, detects abnormal behaviour, looks up likely causes in the equipment manuals, and drafts a maintenance work order in a (mock) SAP Plant Maintenance system. **A human engineer approves every work order before it is submitted.**
 
-![tests](https://github.com/OWNER/field-maintenance-agent/actions/workflows/tests.yml/badge.svg) <!-- replace OWNER after pushing to GitHub -->
+[![tests](https://github.com/SarahGit345/field-maintenance-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/SarahGit345/field-maintenance-agent/actions/workflows/tests.yml)
 
 > **Demo:** _add a GIF or 2-minute video link here_ (record `demo.ps1` + the dashboard).
 
@@ -24,6 +24,19 @@ flowchart LR
     HA -->|approve| P[POST WorkOrder + Approve<br/>Mock SAP]
     HA -->|reject| L[logs/rejections.jsonl]
 ```
+
+## What is real and what is simulated
+
+| Part | Status |
+|---|---|
+| Anomaly detector (IsolationForest, unit-wise split, threshold tuning, metrics) | **Real method on real data**, but the data is NASA's simulated turbofan engines, not field equipment |
+| Engine unit to equipment (units 1-33 = `PUMP-101`, ...) | **Invented** for the demo |
+| Engine sensor to field measurement (`agent/sensor_map.py`) | **Invented**: same physical kind (temperature to temperature, etc.), not a physical link |
+| Maintenance manuals | **Synthetic**, written for this project |
+| SAP | **Mock** with SAP-style OData v2 endpoints |
+| Retrieval, LLM drafting, validation, approval, OData calls | **Real**, and independent of the data source |
+
+The consequence: in the live demo (detector to agent), the fault the agent names is not caused by the engine data. The detector and the agent are evaluated separately for this reason. The agent's evaluation does not use C-MAPSS. Each scenario is a field-named sensor pattern built from a manual's symptom list (e.g. *falling suction pressure, falling discharge pressure* for cavitation), so the agent's reasoning is tested on physically consistent inputs. With real equipment data, the detector would be retrained on the plant's own sensor tags and `sensor_map.py` would be replaced by the real tag list. The agent would not change.
 
 ## Results
 
