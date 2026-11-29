@@ -179,6 +179,8 @@ def main() -> None:
     tools.search_manuals("warm up", None, 1)
 
     graph = build_graph(llm=llm, require_approval=False)
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    out = RESULTS_DIR / f"{args.tag}.json"
     rows = []
     for s in scenarios:
         try:
@@ -190,10 +192,10 @@ def main() -> None:
                          for k in ("priority_ok", "retrieval_hit", "section_cited", "weak_flagged"))
         print(f"{row['id']} {row['equipment_id']:<9} {row['intended_fault']:<18} "
               f"{row['priority']!s:<12} {flags}  {row['latency_s']:.1f}s", flush=True)
+        # Save after every scenario so a crash or shutdown keeps the finished rows.
+        out.write_text(json.dumps({"llm": llm_name(), "partial": True, "rows": rows}, indent=2))
 
     summary = summarise(rows)
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    out = RESULTS_DIR / f"{args.tag}.json"
     out.write_text(json.dumps({"llm": llm_name(), "summary": summary, "rows": rows}, indent=2))
 
     print(f"\nResults ({llm_name()}, {summary['n']} scenarios)")
