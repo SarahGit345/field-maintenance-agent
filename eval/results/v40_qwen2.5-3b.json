@@ -1,0 +1,1322 @@
+{
+  "llm": "ollama/qwen2.5:3b",
+  "summary": {
+    "n": 40,
+    "priority_accuracy": {
+      "value": 1.0,
+      "k": 40,
+      "n": 40,
+      "ci95": [
+        0.912,
+        1.0
+      ]
+    },
+    "priority_accuracy_first_try": {
+      "value": 0.625,
+      "k": 25,
+      "n": 40,
+      "ci95": [
+        0.47,
+        0.758
+      ]
+    },
+    "retrieval_hit_at_4": {
+      "value": 1.0,
+      "k": 37,
+      "n": 37,
+      "ci95": [
+        0.906,
+        1.0
+      ]
+    },
+    "retrieval_top1": {
+      "value": 0.6216216216216216,
+      "k": 23,
+      "n": 37,
+      "ci95": [
+        0.461,
+        0.759
+      ]
+    },
+    "correct_section_cited": {
+      "value": 0.6486486486486487,
+      "k": 24,
+      "n": 37,
+      "ci95": [
+        0.488,
+        0.782
+      ]
+    },
+    "cause_keyword_match": {
+      "value": 0.7027027027027027,
+      "k": 26,
+      "n": 37,
+      "ci95": [
+        0.542,
+        0.825
+      ]
+    },
+    "weak_evidence_flagged": {
+      "value": 0.6666666666666666,
+      "k": 2,
+      "n": 3,
+      "ci95": [
+        0.208,
+        0.939
+      ]
+    },
+    "valid_first_try": {
+      "value": 0.625,
+      "k": 25,
+      "n": 40,
+      "ci95": [
+        0.47,
+        0.758
+      ]
+    },
+    "valid_after_retry": {
+      "value": 1.0,
+      "k": 40,
+      "n": 40,
+      "ci95": [
+        0.912,
+        1.0
+      ]
+    },
+    "median_latency_s": 36.58,
+    "p95_latency_s": 60.59
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "equipment_id": "PUMP-101",
+      "intended_fault": "bearing wear",
+      "expected_priority": "1-Emergency",
+      "priority": "1-Emergency",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "low",
+      "retrieved_sections": [
+        "Bearing wear or failure",
+        "Shaft misalignment",
+        "Impeller wear or blockage",
+        "Cavitation"
+      ],
+      "cited_sections": [
+        "Bearing wear or failure"
+      ],
+      "probable_cause": "rising non-drive-end bearing temperature: This evidence is weak as only one sensor deviates, but it aligns with the symptom of a rising non-drive-end bearing temperature.",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 63.34
+    },
+    {
+      "id": "S02",
+      "equipment_id": "PUMP-101",
+      "intended_fault": "bearing wear",
+      "expected_priority": "3-Medium",
+      "priority": "3-Medium",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": false,
+      "valid_final": true,
+      "attempts": 2,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Bearing wear or failure",
+        "Shaft misalignment",
+        "Impeller wear or blockage",
+        "Cavitation"
+      ],
+      "cited_sections": [
+        "Bearing wear or failure"
+      ],
+      "probable_cause": "bearing wear or failure: E1",
+      "errors": [],
+      "first_try_errors": [
+        "priority must be 3-Medium (criticality A, score 0.592 is mild), got 2-High"
+      ],
+      "latency_s": 60.71
+    },
+    {
+      "id": "S03",
+      "equipment_id": "PUMP-101",
+      "intended_fault": "misalignment",
+      "expected_priority": "2-High",
+      "priority": "2-High",
+      "priority_ok": true,
+      "keyword_ok": false,
+      "retrieval_hit": true,
+      "retrieval_top1": false,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Bearing wear or failure",
+        "Shaft misalignment",
+        "Impeller wear or blockage",
+        "Cavitation"
+      ],
+      "cited_sections": [
+        "Bearing wear or failure",
+        "Shaft misalignment"
+      ],
+      "probable_cause": "bearing wear or failure: The rising axial vibration and drive-end bearing temperature suggest that the bearings are nearing the end of their life, which is a common symptom when lubricant degradation or contamination causes wear.",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 47.94
+    },
+    {
+      "id": "S04",
+      "equipment_id": "PUMP-101",
+      "intended_fault": "cavitation",
+      "expected_priority": "1-Emergency",
+      "priority": "1-Emergency",
+      "priority_ok": true,
+      "keyword_ok": false,
+      "retrieval_hit": true,
+      "retrieval_top1": false,
+      "section_cited": false,
+      "weak_flagged": null,
+      "valid_first_try": false,
+      "valid_final": true,
+      "attempts": 2,
+      "confidence": "high",
+      "retrieved_sections": [
+        "Impeller wear or blockage",
+        "Cavitation",
+        "Mechanical seal leakage",
+        "Urgency guidance"
+      ],
+      "cited_sections": [
+        "Impeller wear or blockage"
+      ],
+      "probable_cause": "Centrifugal pump: Impeller wear or blockage (E1)",
+      "errors": [],
+      "first_try_errors": [
+        "priority must be 1-Emergency (criticality A, score 0.638 is severe), got 3-Medium"
+      ],
+      "latency_s": 51.8
+    },
+    {
+      "id": "S05",
+      "equipment_id": "PUMP-101",
+      "intended_fault": "cavitation",
+      "expected_priority": "3-Medium",
+      "priority": "3-Medium",
+      "priority_ok": true,
+      "keyword_ok": false,
+      "retrieval_hit": true,
+      "retrieval_top1": false,
+      "section_cited": false,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Impeller wear or blockage",
+        "Cavitation",
+        "Shaft misalignment",
+        "Bearing wear or failure"
+      ],
+      "cited_sections": [
+        "Impeller wear or blockage"
+      ],
+      "probable_cause": "Centrifugal pump: Impeller wear or blockage",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 40.85
+    },
+    {
+      "id": "S06",
+      "equipment_id": "PUMP-101",
+      "intended_fault": "seal leakage",
+      "expected_priority": "2-High",
+      "priority": "2-High",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Mechanical seal leakage",
+        "Cavitation",
+        "Shaft misalignment",
+        "Impeller wear or blockage"
+      ],
+      "cited_sections": [
+        "Mechanical seal leakage"
+      ],
+      "probable_cause": "worn seal faces, damaged elastomers, loss of flush flow, or excessive shaft movement from bearing wear or misalignment.",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 38.38
+    },
+    {
+      "id": "S07",
+      "equipment_id": "PUMP-101",
+      "intended_fault": "impeller wear",
+      "expected_priority": "2-High",
+      "priority": "2-High",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": false,
+      "valid_final": true,
+      "attempts": 2,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Impeller wear or blockage",
+        "Cavitation",
+        "Mechanical seal leakage",
+        "Bearing wear or failure"
+      ],
+      "cited_sections": [
+        "Impeller wear or blockage"
+      ],
+      "probable_cause": "Centrifugal pump: Impeller wear or blockage",
+      "errors": [],
+      "first_try_errors": [
+        "priority must be 2-High (criticality A, score 0.605 is moderate), got 3-Medium"
+      ],
+      "latency_s": 51.74
+    },
+    {
+      "id": "S08",
+      "equipment_id": "COMP-201",
+      "intended_fault": "valve failure",
+      "expected_priority": "1-Emergency",
+      "priority": "1-Emergency",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "high",
+      "retrieved_sections": [
+        "Valve failure",
+        "Cylinder overheating and cooling failure",
+        "Packing leakage",
+        "Crosshead, bearing and frame vibration"
+      ],
+      "cited_sections": [
+        "Valve failure"
+      ],
+      "probable_cause": "valve failure",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 32.17
+    },
+    {
+      "id": "S09",
+      "equipment_id": "COMP-201",
+      "intended_fault": "valve failure",
+      "expected_priority": "3-Medium",
+      "priority": "3-Medium",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "high",
+      "retrieved_sections": [
+        "Valve failure",
+        "Cylinder overheating and cooling failure",
+        "Packing leakage",
+        "Piston ring and rider band wear"
+      ],
+      "cited_sections": [
+        "Valve failure"
+      ],
+      "probable_cause": "valve failure",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 30.6
+    },
+    {
+      "id": "S10",
+      "equipment_id": "COMP-201",
+      "intended_fault": "ring wear",
+      "expected_priority": "2-High",
+      "priority": "2-High",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": false,
+      "section_cited": false,
+      "weak_flagged": null,
+      "valid_first_try": false,
+      "valid_final": true,
+      "attempts": 2,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Packing leakage",
+        "Cylinder overheating and cooling failure",
+        "Valve failure",
+        "Piston ring and rider band wear"
+      ],
+      "cited_sections": [
+        "Packing leakage"
+      ],
+      "probable_cause": "worn packing rings",
+      "errors": [],
+      "first_try_errors": [
+        "priority must be 2-High (criticality A, score 0.608 is moderate), got 3-Medium"
+      ],
+      "latency_s": 41.36
+    },
+    {
+      "id": "S11",
+      "equipment_id": "COMP-201",
+      "intended_fault": "cooling failure",
+      "expected_priority": "1-Emergency",
+      "priority": "1-Emergency",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": false,
+      "valid_final": true,
+      "attempts": 2,
+      "confidence": "high",
+      "retrieved_sections": [
+        "Cylinder overheating and cooling failure",
+        "Valve failure",
+        "Packing leakage",
+        "Piston ring and rider band wear"
+      ],
+      "cited_sections": [
+        "Cylinder overheating and cooling failure"
+      ],
+      "probable_cause": "rising cylinder discharge temperature: The evidence in [E1] matches the symptom of rising discharge temperatures, suggesting fouled cooler tubes or low coolant flow.",
+      "errors": [],
+      "first_try_errors": [
+        "priority must be 1-Emergency (criticality A, score 0.641 is severe), got 3-Medium"
+      ],
+      "latency_s": 46.23
+    },
+    {
+      "id": "S12",
+      "equipment_id": "COMP-201",
+      "intended_fault": "crosshead/bearing",
+      "expected_priority": "1-Emergency",
+      "priority": "1-Emergency",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "high",
+      "retrieved_sections": [
+        "Crosshead, bearing and frame vibration",
+        "Lubrication system failure",
+        "Cylinder overheating and cooling failure",
+        "Piston ring and rider band wear"
+      ],
+      "cited_sections": [
+        "Crosshead, bearing and frame vibration"
+      ],
+      "probable_cause": "worn crosshead pins or bushings, loose bolting, main or connecting rod bearing wear, foundation or grout problems, or liquid slugs in a cylinder.",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 36.78
+    },
+    {
+      "id": "S13",
+      "equipment_id": "COMP-201",
+      "intended_fault": "lubrication",
+      "expected_priority": "2-High",
+      "priority": "2-High",
+      "priority_ok": true,
+      "keyword_ok": false,
+      "retrieval_hit": true,
+      "retrieval_top1": false,
+      "section_cited": false,
+      "weak_flagged": null,
+      "valid_first_try": false,
+      "valid_final": true,
+      "attempts": 2,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Crosshead, bearing and frame vibration",
+        "Lubrication system failure",
+        "Piston ring and rider band wear",
+        "Cylinder overheating and cooling failure"
+      ],
+      "cited_sections": [
+        "Crosshead, bearing and frame vibration"
+      ],
+      "probable_cause": "worn crosshead pins or bushings, loose bolting, main or connecting rod bearing wear, foundation or grout problems, or liquid slugs in a cylinder.",
+      "errors": [],
+      "first_try_errors": [
+        "priority must be 2-High (criticality A, score 0.627 is moderate), got 3-Medium"
+      ],
+      "latency_s": 55.8
+    },
+    {
+      "id": "S14",
+      "equipment_id": "COMP-201",
+      "intended_fault": "packing leakage",
+      "expected_priority": "3-Medium",
+      "priority": "3-Medium",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Packing leakage",
+        "Cylinder overheating and cooling failure",
+        "Valve failure",
+        "Piston ring and rider band wear"
+      ],
+      "cited_sections": [
+        "Packing leakage"
+      ],
+      "probable_cause": "worn packing rings",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 29.71
+    },
+    {
+      "id": "S15",
+      "equipment_id": "SEP-301",
+      "intended_fault": "level control",
+      "expected_priority": "2-High",
+      "priority": "2-High",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "high",
+      "retrieved_sections": [
+        "Level control failure",
+        "Inlet slugging",
+        "Emulsion and poor water separation",
+        "Sand and solids accumulation"
+      ],
+      "cited_sections": [
+        "Level control failure"
+      ],
+      "probable_cause": "Separator: Level control failure",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 31.27
+    },
+    {
+      "id": "S16",
+      "equipment_id": "SEP-301",
+      "intended_fault": "level control",
+      "expected_priority": "4-Low",
+      "priority": "4-Low",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "high",
+      "retrieved_sections": [
+        "Level control failure",
+        "Inlet slugging",
+        "Sand and solids accumulation",
+        "Emulsion and poor water separation"
+      ],
+      "cited_sections": [
+        "Level control failure"
+      ],
+      "probable_cause": "Separator: Level control failure",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 32.17
+    },
+    {
+      "id": "S17",
+      "equipment_id": "SEP-301",
+      "intended_fault": "emulsion",
+      "expected_priority": "3-Medium",
+      "priority": "3-Medium",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": false,
+      "valid_final": true,
+      "attempts": 2,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Emulsion and poor water separation",
+        "Level control failure",
+        "Inlet slugging",
+        "Sand and solids accumulation"
+      ],
+      "cited_sections": [
+        "Emulsion and poor water separation"
+      ],
+      "probable_cause": "emulsion and poor water separation: the evidence suggests low inlet temperature or insufficient demulsifier dosing, which could lead to high oil content in the water outlet.",
+      "errors": [],
+      "first_try_errors": [
+        "priority must be 3-Medium (criticality B, score 0.612 is moderate), got 2-High"
+      ],
+      "latency_s": 53.34
+    },
+    {
+      "id": "S18",
+      "equipment_id": "SEP-301",
+      "intended_fault": "pressure/demister",
+      "expected_priority": "2-High",
+      "priority": "2-High",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "high",
+      "retrieved_sections": [
+        "Pressure control and demister fouling",
+        "Inlet slugging",
+        "Sand and solids accumulation",
+        "Level control failure"
+      ],
+      "cited_sections": [
+        "Pressure control and demister fouling"
+      ],
+      "probable_cause": "separator: Pressure control and demister fouling",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 34.41
+    },
+    {
+      "id": "S19",
+      "equipment_id": "SEP-301",
+      "intended_fault": "foaming",
+      "expected_priority": "3-Medium",
+      "priority": "3-Medium",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": false,
+      "section_cited": false,
+      "weak_flagged": null,
+      "valid_first_try": false,
+      "valid_final": true,
+      "attempts": 2,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Pressure control and demister fouling",
+        "Inlet slugging",
+        "Level control failure",
+        "Foaming"
+      ],
+      "cited_sections": [
+        "Pressure control and demister fouling"
+      ],
+      "probable_cause": "rising demister differential pressure: the evidence in [E1] suggests a fouled or damaged mist eliminator, which is consistent with the rising demister differential pressure sensor deviating from the baseline.",
+      "errors": [],
+      "first_try_errors": [
+        "priority must be 3-Medium (criticality B, score 0.603 is moderate), got 2-High"
+      ],
+      "latency_s": 60.59
+    },
+    {
+      "id": "S20",
+      "equipment_id": "SEP-301",
+      "intended_fault": "sand accumulation",
+      "expected_priority": "4-Low",
+      "priority": "4-Low",
+      "priority_ok": true,
+      "keyword_ok": false,
+      "retrieval_hit": true,
+      "retrieval_top1": false,
+      "section_cited": false,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Emulsion and poor water separation",
+        "Level control failure",
+        "Sand and solids accumulation",
+        "Inlet slugging"
+      ],
+      "cited_sections": [
+        "Emulsion and poor water separation"
+      ],
+      "probable_cause": "Separator: Emulsion and poor water separation",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 30.94
+    },
+    {
+      "id": "S21",
+      "equipment_id": "PUMP-101",
+      "intended_fault": "bearing wear",
+      "expected_priority": "2-High",
+      "priority": "2-High",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Bearing wear or failure",
+        "Shaft misalignment",
+        "Impeller wear or blockage",
+        "Cavitation"
+      ],
+      "cited_sections": [
+        "Bearing wear or failure"
+      ],
+      "probable_cause": "bearing wear or failure: The rising non-drive-end bearing vibration and temperature are consistent with symptoms of lubricant degradation, wrong grease quantity, end of bearing life, or bearing damage caused by misalignment or imbalance.",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 44.57
+    },
+    {
+      "id": "S22",
+      "equipment_id": "PUMP-101",
+      "intended_fault": "misalignment",
+      "expected_priority": "3-Medium",
+      "priority": "3-Medium",
+      "priority_ok": true,
+      "keyword_ok": false,
+      "retrieval_hit": true,
+      "retrieval_top1": false,
+      "section_cited": false,
+      "weak_flagged": null,
+      "valid_first_try": false,
+      "valid_final": true,
+      "attempts": 2,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Bearing wear or failure",
+        "Shaft misalignment",
+        "Impeller wear or blockage",
+        "Cavitation"
+      ],
+      "cited_sections": [
+        "Bearing wear or failure"
+      ],
+      "probable_cause": "bearing wear or failure: E1",
+      "errors": [],
+      "first_try_errors": [
+        "priority must be 3-Medium (criticality A, score 0.584 is mild), got 2-High"
+      ],
+      "latency_s": 55.55
+    },
+    {
+      "id": "S23",
+      "equipment_id": "PUMP-101",
+      "intended_fault": "cavitation",
+      "expected_priority": "2-High",
+      "priority": "2-High",
+      "priority_ok": true,
+      "keyword_ok": false,
+      "retrieval_hit": true,
+      "retrieval_top1": false,
+      "section_cited": false,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Bearing wear or failure",
+        "Impeller wear or blockage",
+        "Cavitation",
+        "Shaft misalignment"
+      ],
+      "cited_sections": [
+        "Bearing wear or failure"
+      ],
+      "probable_cause": "bearing wear or failure: falling suction pressure and discharge pressure suggest the pump is operating at reduced efficiency, which can be caused by bearing wear or failure.",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 36.38
+    },
+    {
+      "id": "S24",
+      "equipment_id": "PUMP-101",
+      "intended_fault": "seal leakage",
+      "expected_priority": "1-Emergency",
+      "priority": "1-Emergency",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "high",
+      "retrieved_sections": [
+        "Mechanical seal leakage",
+        "Cavitation",
+        "Shaft misalignment",
+        "Impeller wear or blockage"
+      ],
+      "cited_sections": [
+        "Mechanical seal leakage"
+      ],
+      "probable_cause": "worn seal faces, damaged elastomers, loss of flush flow, or excessive shaft movement from bearing wear or misalignment",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 39.2
+    },
+    {
+      "id": "S25",
+      "equipment_id": "PUMP-101",
+      "intended_fault": "impeller wear",
+      "expected_priority": "3-Medium",
+      "priority": "3-Medium",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Impeller wear or blockage",
+        "Cavitation",
+        "Mechanical seal leakage",
+        "Bearing wear or failure"
+      ],
+      "cited_sections": [
+        "Impeller wear or blockage"
+      ],
+      "probable_cause": "Centrifugal pump: Impeller wear or blockage",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 36.11
+    },
+    {
+      "id": "S26",
+      "equipment_id": "PUMP-101",
+      "intended_fault": "weak evidence",
+      "expected_priority": "3-Medium",
+      "priority": "3-Medium",
+      "priority_ok": true,
+      "keyword_ok": null,
+      "retrieval_hit": null,
+      "retrieval_top1": null,
+      "section_cited": null,
+      "weak_flagged": true,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Bearing wear or failure",
+        "Impeller wear or blockage",
+        "Shaft misalignment",
+        "Mechanical seal leakage"
+      ],
+      "cited_sections": [
+        "Shaft misalignment"
+      ],
+      "probable_cause": "shaft misalignment",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 33.47
+    },
+    {
+      "id": "S27",
+      "equipment_id": "COMP-201",
+      "intended_fault": "valve failure",
+      "expected_priority": "1-Emergency",
+      "priority": "1-Emergency",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "high",
+      "retrieved_sections": [
+        "Valve failure",
+        "Cylinder overheating and cooling failure",
+        "Packing leakage",
+        "Piston ring and rider band wear"
+      ],
+      "cited_sections": [
+        "Valve failure"
+      ],
+      "probable_cause": "valve failure",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 29.23
+    },
+    {
+      "id": "S28",
+      "equipment_id": "COMP-201",
+      "intended_fault": "ring wear",
+      "expected_priority": "3-Medium",
+      "priority": "3-Medium",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": false,
+      "section_cited": false,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Packing leakage",
+        "Cylinder overheating and cooling failure",
+        "Valve failure",
+        "Piston ring and rider band wear"
+      ],
+      "cited_sections": [
+        "Packing leakage"
+      ],
+      "probable_cause": "worn packing rings",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 31.96
+    },
+    {
+      "id": "S29",
+      "equipment_id": "COMP-201",
+      "intended_fault": "cooling failure",
+      "expected_priority": "2-High",
+      "priority": "2-High",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": false,
+      "valid_final": true,
+      "attempts": 2,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Cylinder overheating and cooling failure",
+        "Valve failure",
+        "Packing leakage",
+        "Piston ring and rider band wear"
+      ],
+      "cited_sections": [
+        "Cylinder overheating and cooling failure"
+      ],
+      "probable_cause": "rising cylinder discharge temperature: The evidence suggests that fouled cooler tubes or low coolant flow could be the cause of rising cylinder discharge temperatures.",
+      "errors": [],
+      "first_try_errors": [
+        "priority must be 2-High (criticality A, score 0.618 is moderate), got 3-Medium"
+      ],
+      "latency_s": 52.45
+    },
+    {
+      "id": "S30",
+      "equipment_id": "COMP-201",
+      "intended_fault": "crosshead/bearing",
+      "expected_priority": "2-High",
+      "priority": "2-High",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": false,
+      "valid_final": true,
+      "attempts": 2,
+      "confidence": "high",
+      "retrieved_sections": [
+        "Crosshead, bearing and frame vibration",
+        "Lubrication system failure",
+        "Piston ring and rider band wear",
+        "Packing leakage"
+      ],
+      "cited_sections": [
+        "Crosshead, bearing and frame vibration"
+      ],
+      "probable_cause": "worn crosshead pins or bushings",
+      "errors": [],
+      "first_try_errors": [
+        "priority must be 2-High (criticality A, score 0.606 is moderate), got 3-Medium"
+      ],
+      "latency_s": 52.58
+    },
+    {
+      "id": "S31",
+      "equipment_id": "COMP-201",
+      "intended_fault": "lubrication",
+      "expected_priority": "1-Emergency",
+      "priority": "1-Emergency",
+      "priority_ok": true,
+      "keyword_ok": false,
+      "retrieval_hit": true,
+      "retrieval_top1": false,
+      "section_cited": false,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "high",
+      "retrieved_sections": [
+        "Crosshead, bearing and frame vibration",
+        "Lubrication system failure",
+        "Piston ring and rider band wear",
+        "Cylinder overheating and cooling failure"
+      ],
+      "cited_sections": [
+        "Crosshead, bearing and frame vibration"
+      ],
+      "probable_cause": "worn crosshead pins or bushings, loose bolting, main or connecting rod bearing wear, foundation or grout problems, or liquid slugs in a cylinder.",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 29.84
+    },
+    {
+      "id": "S32",
+      "equipment_id": "COMP-201",
+      "intended_fault": "packing leakage",
+      "expected_priority": "2-High",
+      "priority": "2-High",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": false,
+      "valid_final": true,
+      "attempts": 2,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Packing leakage",
+        "Cylinder overheating and cooling failure",
+        "Lubrication system failure",
+        "Piston ring and rider band wear"
+      ],
+      "cited_sections": [
+        "Packing leakage"
+      ],
+      "probable_cause": "packing leakage: The evidence suggests that worn packing rings or poor lubrication could be the cause of rising packing vent flow and lube oil temperature, which are deviating from the healthy baseline.",
+      "errors": [],
+      "first_try_errors": [
+        "priority must be 2-High (criticality A, score 0.613 is moderate), got 3-Medium"
+      ],
+      "latency_s": 40.61
+    },
+    {
+      "id": "S33",
+      "equipment_id": "COMP-201",
+      "intended_fault": "weak evidence",
+      "expected_priority": "3-Medium",
+      "priority": "3-Medium",
+      "priority_ok": true,
+      "keyword_ok": null,
+      "retrieval_hit": null,
+      "retrieval_top1": null,
+      "section_cited": null,
+      "weak_flagged": true,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Piston ring and rider band wear",
+        "Crosshead, bearing and frame vibration",
+        "Packing leakage",
+        "Urgency guidance"
+      ],
+      "cited_sections": [
+        "Piston ring and rider band wear"
+      ],
+      "probable_cause": "reciprocating_compressor: piston_ring_and_rider_band_wear",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 23.83
+    },
+    {
+      "id": "S34",
+      "equipment_id": "SEP-301",
+      "intended_fault": "inlet slugging",
+      "expected_priority": "2-High",
+      "priority": "2-High",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "high",
+      "retrieved_sections": [
+        "Inlet slugging",
+        "Pressure control and demister fouling",
+        "Sand and solids accumulation",
+        "Level control failure"
+      ],
+      "cited_sections": [
+        "Inlet slugging"
+      ],
+      "probable_cause": "separator: inlet slugging",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 24.37
+    },
+    {
+      "id": "S35",
+      "equipment_id": "SEP-301",
+      "intended_fault": "inlet slugging",
+      "expected_priority": "4-Low",
+      "priority": "4-Low",
+      "priority_ok": true,
+      "keyword_ok": false,
+      "retrieval_hit": true,
+      "retrieval_top1": false,
+      "section_cited": false,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "high",
+      "retrieved_sections": [
+        "Level control failure",
+        "Inlet slugging",
+        "Emulsion and poor water separation",
+        "Sand and solids accumulation"
+      ],
+      "cited_sections": [
+        "Level control failure"
+      ],
+      "probable_cause": "level control failure",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 21.33
+    },
+    {
+      "id": "S36",
+      "equipment_id": "SEP-301",
+      "intended_fault": "foaming",
+      "expected_priority": "2-High",
+      "priority": "2-High",
+      "priority_ok": true,
+      "keyword_ok": false,
+      "retrieval_hit": true,
+      "retrieval_top1": false,
+      "section_cited": false,
+      "weak_flagged": null,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "high",
+      "retrieved_sections": [
+        "Pressure control and demister fouling",
+        "Inlet slugging",
+        "Level control failure",
+        "Foaming"
+      ],
+      "cited_sections": [
+        "Pressure control and demister fouling"
+      ],
+      "probable_cause": "separator: pressure control and demister fouling",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 22.66
+    },
+    {
+      "id": "S37",
+      "equipment_id": "SEP-301",
+      "intended_fault": "emulsion",
+      "expected_priority": "4-Low",
+      "priority": "4-Low",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": false,
+      "valid_final": true,
+      "attempts": 2,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Emulsion and poor water separation",
+        "Level control failure",
+        "Inlet slugging",
+        "Sand and solids accumulation"
+      ],
+      "cited_sections": [
+        "Emulsion and poor water separation"
+      ],
+      "probable_cause": "emulsion and poor water separation: the evidence suggests low inlet temperature or insufficient demulsifier dosing, which could lead to emulsion formation and poor water separation in the separator.",
+      "errors": [],
+      "first_try_errors": [
+        "priority must be 4-Low (criticality B, score 0.589 is mild), got 3-Medium"
+      ],
+      "latency_s": 38.08
+    },
+    {
+      "id": "S38",
+      "equipment_id": "SEP-301",
+      "intended_fault": "sand accumulation",
+      "expected_priority": "3-Medium",
+      "priority": "3-Medium",
+      "priority_ok": true,
+      "keyword_ok": false,
+      "retrieval_hit": true,
+      "retrieval_top1": false,
+      "section_cited": false,
+      "weak_flagged": null,
+      "valid_first_try": false,
+      "valid_final": true,
+      "attempts": 2,
+      "confidence": "medium",
+      "retrieved_sections": [
+        "Level control failure",
+        "Inlet slugging",
+        "Sand and solids accumulation",
+        "Emulsion and poor water separation"
+      ],
+      "cited_sections": [
+        "Level control failure"
+      ],
+      "probable_cause": "level transmitter failure or malfunction",
+      "errors": [],
+      "first_try_errors": [
+        "priority must be 3-Medium (criticality B, score 0.608 is moderate), got 2-High"
+      ],
+      "latency_s": 31.8
+    },
+    {
+      "id": "S39",
+      "equipment_id": "SEP-301",
+      "intended_fault": "pressure/demister",
+      "expected_priority": "3-Medium",
+      "priority": "3-Medium",
+      "priority_ok": true,
+      "keyword_ok": true,
+      "retrieval_hit": true,
+      "retrieval_top1": true,
+      "section_cited": true,
+      "weak_flagged": null,
+      "valid_first_try": false,
+      "valid_final": true,
+      "attempts": 2,
+      "confidence": "high",
+      "retrieved_sections": [
+        "Pressure control and demister fouling",
+        "Inlet slugging",
+        "Sand and solids accumulation",
+        "Level control failure"
+      ],
+      "cited_sections": [
+        "Pressure control and demister fouling"
+      ],
+      "probable_cause": "rising vessel pressure: Pressure control and demister fouling (E1)",
+      "errors": [],
+      "first_try_errors": [
+        "priority must be 3-Medium (criticality B, score 0.619 is moderate), got 2-High"
+      ],
+      "latency_s": 35.04
+    },
+    {
+      "id": "S40",
+      "equipment_id": "SEP-301",
+      "intended_fault": "weak evidence",
+      "expected_priority": "3-Medium",
+      "priority": "3-Medium",
+      "priority_ok": true,
+      "keyword_ok": null,
+      "retrieval_hit": null,
+      "retrieval_top1": null,
+      "section_cited": null,
+      "weak_flagged": false,
+      "valid_first_try": true,
+      "valid_final": true,
+      "attempts": 1,
+      "confidence": "high",
+      "retrieved_sections": [
+        "Emulsion and poor water separation",
+        "Inlet slugging",
+        "Level control failure",
+        "Foaming"
+      ],
+      "cited_sections": [
+        "Foaming"
+      ],
+      "probable_cause": "rising gas outlet temperature: The evidence in [E4] Separator: Foaming suggests that impurities or chemical changes in the crude may be causing foaming, which could lead to unstable level readings and higher demister differential pressure.",
+      "errors": [],
+      "first_try_errors": [],
+      "latency_s": 25.14
+    }
+  ]
+}

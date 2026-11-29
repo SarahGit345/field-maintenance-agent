@@ -46,18 +46,28 @@ The consequence: in the live demo (detector to agent), the fault the agent names
 |---|---|---|---|---|---|
 | 0.817 | 0.887 | **0.851** | 20 / 20 | 35 cycles before failure | 1 / 20 units |
 
-**Agent** (20 fixed scenarios in `data/eval/scenarios.json`, local `qwen2.5:3b` via Ollama, approval skipped):
+**Agent** (40 fixed scenarios in `data/eval/scenarios.json`: 37 with a known fault and 3 *weak evidence* cases whose sensor pattern matches no fault in the manual; approval skipped; laptop CPU via Ollama). Ranges are 95% confidence intervals.
 
-| Metric | Value |
-|---|---|
-| Priority accuracy, final (after validation + one retry) | **100%** |
-| Priority accuracy, LLM's first try | 65% |
-| Probable cause contains the expected fault keyword | 75% |
-| Validation passed on first try | 65% |
-| Validation passed after one retry | 100% |
-| Median / p95 latency per run (laptop CPU) | 24.6 s / 36.5 s |
+| Metric | `qwen2.5:3b` | `qwen3:8b` |
+|---|---|---|
+| Priority accuracy, final (after validation + one retry) | 100% | 100% |
+| Priority accuracy, LLM's first try | 62% (47-76%) | **78%** (62-88%) |
+| Correct manual section retrieved in top 4 | 100% (37/37) | 100% (37/37) |
+| Correct manual section ranked first by retrieval | 62% (23/37) | 62% (23/37) |
+| Correct manual section cited by the LLM | 65% (49-78%) | 70% (54-82%) |
+| Probable cause contains the fault keyword | 70% (54-82%) | 76% (60-87%) |
+| Weak evidence flagged (confidence not "high") | 2/3 | 1/3 |
+| Validation passed on first try / after one retry | 62% / 100% | 78% / 100% |
+| Median / p95 latency per run | 37 s / 61 s | 68 s / 98 s |
 
-**What changed the numbers** (each row is a full 20-scenario run; files in `eval/results/`):
+**What the numbers say**
+
+- **Retrieval is not the problem, ranking is.** The right manual section is always in the top 4, but ranked first only 62% of the time. In *every* scenario where an LLM cited the wrong section (13/13 for the 3B model, 11/11 for the 8B model), it cited the excerpt ranked first. Both models mostly trust the ranking; the bigger model overrides a wrong first excerpt slightly more often (3 times vs 1). The next improvement is therefore a re-ranking step, not a bigger model.
+- **The 8B model follows the priority rules better** (78% vs 62% on the first try) at about twice the latency. Its cause accuracy is only slightly higher and the confidence intervals overlap, so that difference is not proven with 37 scenarios.
+- **Weak evidence is not reliably admitted.** With only 3 such scenarios this is anecdotal, but neither model consistently lowers its confidence when no fault fits. This is a reason for the human approval step.
+- The final 100% priority accuracy is guaranteed by design (the validator rejects a wrong priority and the LLM retries). The first-try number is the honest measure of the model.
+
+**Earlier development runs** (20 scenarios, `qwen2.5:3b`, the first half of the current set; files in `eval/results/`):
 
 | Run | Change | Cause keyword | Valid first try | Median latency |
 |---|---|---|---|---|
@@ -66,7 +76,7 @@ The consequence: in the live demo (detector to agent), the fault the agent names
 | `prompt_v2` | Code computes the score band and tells the LLM; prompt says *probable_cause starts with one fault-mode heading*; output length cap + repeat penalty (a run had looped for 75 min) | 65% | 55% | 26.9 s |
 | `prompt_v3` | Removed the example heading from the prompt: the 3B model had copied it ("Bearing wear…") onto compressor faults | 75% | 65% | 24.6 s |
 
-With 20 scenarios, one scenario is 5 percentage points, so small differences are noise. The final 100% priority accuracy is partly guaranteed by design: the validator rejects a wrong priority and sends the error back to the LLM. The LLM's own first-try accuracy (65%) is the honest measure of the model.
+With 20 scenarios one scenario is 5 percentage points, so these small differences are mostly noise; this is why the set was later doubled and confidence intervals were added. Latency differs between the 20- and 40-scenario runs partly because the laptop had less free memory during the later runs.
 
 ## How it works
 
@@ -134,8 +144,8 @@ python -m uvicorn mock_sap.api:app --reload      # terminal 1, API docs at http:
 python -m agent.run --unit 12                    # terminal 2: approve/reject in the terminal
 python -m streamlit run app/dashboard.py         # or approve in the browser
 python -m detector.simulator --unit 12           # detector only
-python -m eval.evaluate --tag mytest             # 20-scenario evaluation (~10 min, no server needed)
-python -m pytest -q                              # 25 tests; no data file, Ollama or server needed
+python -m eval.evaluate --tag mytest             # 40-scenario evaluation (~25 min with qwen2.5:3b, no server needed)
+python -m pytest -q                              # 30 tests; no data file, Ollama or server needed
 ```
 
 ## Project structure
@@ -147,7 +157,7 @@ rag/                   ingest (chunk + embed into Chroma), retriever (search)
 agent/                 config (LLM factory), schemas, sensor_map, rules, tools, graph, run
 app/dashboard.py       Streamlit approval dashboard
 data/manuals/          synthetic troubleshooting guides
-data/eval/             20 evaluation scenarios
+data/eval/             40 evaluation scenarios
 eval/                  evaluate.py + results/ of each run
 tests/                 pytest (detector, RAG, agent with fake LLM, dashboard, mock SAP)
 demo.ps1               one-command demo
@@ -158,8 +168,8 @@ demo.ps1               one-command demo
 - **Proxy data:** C-MAPSS is simulated jet-engine data, not oil & gas equipment. The unit-to-equipment and sensor-to-measurement mappings are invented for the demo, so the "fault" the agent names is not physically caused by the engine data.
 - **Synthetic manuals:** written for this project, short and clean. Real manuals are long PDFs with tables and diagrams.
 - **Mock SAP:** in-memory, no authentication, and resets on restart. Real SAP OData needs OAuth/CSRF tokens, `$filter`/`$select` and SAP's own field names.
-- **Small LLM:** `qwen2.5:3b` often picks the first-ranked excerpt even when another one fits the sensors better (cause keyword match 75%). The validator catches format and priority errors, not a wrong cause; that is why a human approves every order.
-- **Small evaluation:** 20 hand-written scenarios with keyword matching; one scenario is 5 percentage points.
+- **Small LLMs:** both models nearly always cite the excerpt that retrieval ranked first, even when another excerpt fits the sensors better (correct section cited 65-70%). The validator catches format and priority errors, not a wrong cause; that is why a human approves every order.
+- **Small evaluation:** 40 hand-written scenarios (3 with weak evidence); the confidence intervals are wide (about ±15 points), so only large differences are meaningful.
 - **Detector:** row-level F1 on one C-MAPSS subset (FD001, one operating condition); one of 20 test units alarmed early.
 
 ## Future work
@@ -167,5 +177,5 @@ demo.ps1               one-command demo
 - Connect to a real SAP S/4HANA system through SAP BTP (Destination service, OAuth) and the standard `API_MAINTNOTIFICATION` / `API_MAINTENANCEORDER` OData services.
 - Host the LLM and embeddings on SAP AI Core / Generative AI Hub.
 - Use a persistent checkpointer (SQLite/Postgres) so pending approvals survive restarts and can be shared by a team.
-- A stronger retrieval step: re-rank the excerpts using the sensor pattern, and add real equipment manuals (PDF parsing).
+- Re-rank the retrieved excerpts by how well their symptom lists match the sensor pattern (the evaluation shows ranking is the main source of wrong causes), and add real equipment manuals (PDF parsing).
 - Learn from rejection comments (`logs/rejections.jsonl`) to improve prompts and rules.
