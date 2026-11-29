@@ -1,0 +1,1134 @@
+[
+  {
+    "id": "S01",
+    "equipment_id": "PUMP-101",
+    "intended_fault": "bearing wear",
+    "anomaly_score": 0.645,
+    "top_sensors": [
+      {
+        "sensor": "sensor_4",
+        "value": 0.0,
+        "z_score": 3.1
+      },
+      {
+        "sensor": "sensor_13",
+        "value": 0.0,
+        "z_score": 2.8
+      },
+      {
+        "sensor": "sensor_15",
+        "value": 0.0,
+        "z_score": 1.9
+      }
+    ],
+    "expected_priority": "1-Emergency",
+    "cause_keywords": [
+      "bearing"
+    ],
+    "expected_section": "Bearing wear or failure"
+  },
+  {
+    "id": "S02",
+    "equipment_id": "PUMP-101",
+    "intended_fault": "bearing wear",
+    "anomaly_score": 0.592,
+    "top_sensors": [
+      {
+        "sensor": "sensor_3",
+        "value": 0.0,
+        "z_score": 2.4
+      },
+      {
+        "sensor": "sensor_9",
+        "value": 0.0,
+        "z_score": 2.2
+      },
+      {
+        "sensor": "sensor_17",
+        "value": 0.0,
+        "z_score": 1.5
+      }
+    ],
+    "expected_priority": "3-Medium",
+    "cause_keywords": [
+      "bearing"
+    ],
+    "expected_section": "Bearing wear or failure"
+  },
+  {
+    "id": "S03",
+    "equipment_id": "PUMP-101",
+    "intended_fault": "misalignment",
+    "anomaly_score": 0.615,
+    "top_sensors": [
+      {
+        "sensor": "sensor_14",
+        "value": 0.0,
+        "z_score": 3.0
+      },
+      {
+        "sensor": "sensor_3",
+        "value": 0.0,
+        "z_score": 2.1
+      },
+      {
+        "sensor": "sensor_4",
+        "value": 0.0,
+        "z_score": 2.0
+      }
+    ],
+    "expected_priority": "2-High",
+    "cause_keywords": [
+      "misalign"
+    ],
+    "expected_section": "Shaft misalignment"
+  },
+  {
+    "id": "S04",
+    "equipment_id": "PUMP-101",
+    "intended_fault": "cavitation",
+    "anomaly_score": 0.638,
+    "top_sensors": [
+      {
+        "sensor": "sensor_11",
+        "value": 0.0,
+        "z_score": -3.2
+      },
+      {
+        "sensor": "sensor_12",
+        "value": 0.0,
+        "z_score": -2.5
+      },
+      {
+        "sensor": "sensor_7",
+        "value": 0.0,
+        "z_score": -1.8
+      }
+    ],
+    "expected_priority": "1-Emergency",
+    "cause_keywords": [
+      "cavitation"
+    ],
+    "expected_section": "Cavitation"
+  },
+  {
+    "id": "S05",
+    "equipment_id": "PUMP-101",
+    "intended_fault": "cavitation",
+    "anomaly_score": 0.588,
+    "top_sensors": [
+      {
+        "sensor": "sensor_11",
+        "value": 0.0,
+        "z_score": -2.4
+      },
+      {
+        "sensor": "sensor_15",
+        "value": 0.0,
+        "z_score": -1.9
+      },
+      {
+        "sensor": "sensor_12",
+        "value": 0.0,
+        "z_score": -1.7
+      }
+    ],
+    "expected_priority": "3-Medium",
+    "cause_keywords": [
+      "cavitation"
+    ],
+    "expected_section": "Cavitation"
+  },
+  {
+    "id": "S06",
+    "equipment_id": "PUMP-101",
+    "intended_fault": "seal leakage",
+    "anomaly_score": 0.622,
+    "top_sensors": [
+      {
+        "sensor": "sensor_2",
+        "value": 0.0,
+        "z_score": 2.9
+      },
+      {
+        "sensor": "sensor_20",
+        "value": 0.0,
+        "z_score": -2.6
+      },
+      {
+        "sensor": "sensor_17",
+        "value": 0.0,
+        "z_score": 1.2
+      }
+    ],
+    "expected_priority": "2-High",
+    "cause_keywords": [
+      "seal"
+    ],
+    "expected_section": "Mechanical seal leakage"
+  },
+  {
+    "id": "S07",
+    "equipment_id": "PUMP-101",
+    "intended_fault": "impeller wear",
+    "anomaly_score": 0.605,
+    "top_sensors": [
+      {
+        "sensor": "sensor_7",
+        "value": 0.0,
+        "z_score": -2.7
+      },
+      {
+        "sensor": "sensor_12",
+        "value": 0.0,
+        "z_score": -2.4
+      },
+      {
+        "sensor": "sensor_15",
+        "value": 0.0,
+        "z_score": -2.0
+      }
+    ],
+    "expected_priority": "2-High",
+    "cause_keywords": [
+      "impeller"
+    ],
+    "expected_section": "Impeller wear or blockage"
+  },
+  {
+    "id": "S08",
+    "equipment_id": "COMP-201",
+    "intended_fault": "valve failure",
+    "anomaly_score": 0.652,
+    "top_sensors": [
+      {
+        "sensor": "sensor_4",
+        "value": 0.0,
+        "z_score": 3.0
+      },
+      {
+        "sensor": "sensor_3",
+        "value": 0.0,
+        "z_score": 2.5
+      },
+      {
+        "sensor": "sensor_11",
+        "value": 0.0,
+        "z_score": -1.9
+      }
+    ],
+    "expected_priority": "1-Emergency",
+    "cause_keywords": [
+      "valve"
+    ],
+    "expected_section": "Valve failure"
+  },
+  {
+    "id": "S09",
+    "equipment_id": "COMP-201",
+    "intended_fault": "valve failure",
+    "anomaly_score": 0.595,
+    "top_sensors": [
+      {
+        "sensor": "sensor_4",
+        "value": 0.0,
+        "z_score": 2.3
+      },
+      {
+        "sensor": "sensor_12",
+        "value": 0.0,
+        "z_score": -1.8
+      },
+      {
+        "sensor": "sensor_3",
+        "value": 0.0,
+        "z_score": 1.6
+      }
+    ],
+    "expected_priority": "3-Medium",
+    "cause_keywords": [
+      "valve"
+    ],
+    "expected_section": "Valve failure"
+  },
+  {
+    "id": "S10",
+    "equipment_id": "COMP-201",
+    "intended_fault": "ring wear",
+    "anomaly_score": 0.608,
+    "top_sensors": [
+      {
+        "sensor": "sensor_3",
+        "value": 0.0,
+        "z_score": 2.0
+      },
+      {
+        "sensor": "sensor_12",
+        "value": 0.0,
+        "z_score": -2.2
+      },
+      {
+        "sensor": "sensor_21",
+        "value": 0.0,
+        "z_score": 1.7
+      }
+    ],
+    "expected_priority": "2-High",
+    "cause_keywords": [
+      "ring",
+      "rider"
+    ],
+    "expected_section": "Piston ring and rider band wear"
+  },
+  {
+    "id": "S11",
+    "equipment_id": "COMP-201",
+    "intended_fault": "cooling failure",
+    "anomaly_score": 0.641,
+    "top_sensors": [
+      {
+        "sensor": "sensor_3",
+        "value": 0.0,
+        "z_score": 3.1
+      },
+      {
+        "sensor": "sensor_20",
+        "value": 0.0,
+        "z_score": -2.8
+      },
+      {
+        "sensor": "sensor_2",
+        "value": 0.0,
+        "z_score": 1.9
+      }
+    ],
+    "expected_priority": "1-Emergency",
+    "cause_keywords": [
+      "cool",
+      "overheat"
+    ],
+    "expected_section": "Cylinder overheating and cooling failure"
+  },
+  {
+    "id": "S12",
+    "equipment_id": "COMP-201",
+    "intended_fault": "crosshead/bearing",
+    "anomaly_score": 0.668,
+    "top_sensors": [
+      {
+        "sensor": "sensor_9",
+        "value": 0.0,
+        "z_score": 3.3
+      },
+      {
+        "sensor": "sensor_13",
+        "value": 0.0,
+        "z_score": 2.9
+      },
+      {
+        "sensor": "sensor_17",
+        "value": 0.0,
+        "z_score": 1.4
+      }
+    ],
+    "expected_priority": "1-Emergency",
+    "cause_keywords": [
+      "crosshead",
+      "bearing"
+    ],
+    "expected_section": "Crosshead, bearing and frame vibration"
+  },
+  {
+    "id": "S13",
+    "equipment_id": "COMP-201",
+    "intended_fault": "lubrication",
+    "anomaly_score": 0.627,
+    "top_sensors": [
+      {
+        "sensor": "sensor_15",
+        "value": 0.0,
+        "z_score": -3.0
+      },
+      {
+        "sensor": "sensor_17",
+        "value": 0.0,
+        "z_score": 2.4
+      },
+      {
+        "sensor": "sensor_9",
+        "value": 0.0,
+        "z_score": 1.3
+      }
+    ],
+    "expected_priority": "2-High",
+    "cause_keywords": [
+      "lub",
+      "oil"
+    ],
+    "expected_section": "Lubrication system failure"
+  },
+  {
+    "id": "S14",
+    "equipment_id": "COMP-201",
+    "intended_fault": "packing leakage",
+    "anomaly_score": 0.598,
+    "top_sensors": [
+      {
+        "sensor": "sensor_21",
+        "value": 0.0,
+        "z_score": 3.0
+      },
+      {
+        "sensor": "sensor_14",
+        "value": 0.0,
+        "z_score": 1.5
+      },
+      {
+        "sensor": "sensor_2",
+        "value": 0.0,
+        "z_score": 1.1
+      }
+    ],
+    "expected_priority": "3-Medium",
+    "cause_keywords": [
+      "packing"
+    ],
+    "expected_section": "Packing leakage"
+  },
+  {
+    "id": "S15",
+    "equipment_id": "SEP-301",
+    "intended_fault": "level control",
+    "anomaly_score": 0.634,
+    "top_sensors": [
+      {
+        "sensor": "sensor_9",
+        "value": 0.0,
+        "z_score": 2.9
+      },
+      {
+        "sensor": "sensor_20",
+        "value": 0.0,
+        "z_score": 2.6
+      },
+      {
+        "sensor": "sensor_13",
+        "value": 0.0,
+        "z_score": 1.8
+      }
+    ],
+    "expected_priority": "2-High",
+    "cause_keywords": [
+      "level"
+    ],
+    "expected_section": "Level control failure"
+  },
+  {
+    "id": "S16",
+    "equipment_id": "SEP-301",
+    "intended_fault": "level control",
+    "anomaly_score": 0.591,
+    "top_sensors": [
+      {
+        "sensor": "sensor_14",
+        "value": 0.0,
+        "z_score": -2.2
+      },
+      {
+        "sensor": "sensor_20",
+        "value": 0.0,
+        "z_score": -2.0
+      },
+      {
+        "sensor": "sensor_15",
+        "value": 0.0,
+        "z_score": -1.4
+      }
+    ],
+    "expected_priority": "4-Low",
+    "cause_keywords": [
+      "level"
+    ],
+    "expected_section": "Level control failure"
+  },
+  {
+    "id": "S17",
+    "equipment_id": "SEP-301",
+    "intended_fault": "emulsion",
+    "anomaly_score": 0.612,
+    "top_sensors": [
+      {
+        "sensor": "sensor_21",
+        "value": 0.0,
+        "z_score": 3.1
+      },
+      {
+        "sensor": "sensor_2",
+        "value": 0.0,
+        "z_score": -2.3
+      },
+      {
+        "sensor": "sensor_13",
+        "value": 0.0,
+        "z_score": 1.2
+      }
+    ],
+    "expected_priority": "3-Medium",
+    "cause_keywords": [
+      "emulsion",
+      "separation",
+      "demulsifier"
+    ],
+    "expected_section": "Emulsion and poor water separation"
+  },
+  {
+    "id": "S18",
+    "equipment_id": "SEP-301",
+    "intended_fault": "pressure/demister",
+    "anomaly_score": 0.657,
+    "top_sensors": [
+      {
+        "sensor": "sensor_7",
+        "value": 0.0,
+        "z_score": 3.0
+      },
+      {
+        "sensor": "sensor_17",
+        "value": 0.0,
+        "z_score": 2.5
+      },
+      {
+        "sensor": "sensor_11",
+        "value": 0.0,
+        "z_score": 2.2
+      }
+    ],
+    "expected_priority": "2-High",
+    "cause_keywords": [
+      "pressure",
+      "demister"
+    ],
+    "expected_section": "Pressure control and demister fouling"
+  },
+  {
+    "id": "S19",
+    "equipment_id": "SEP-301",
+    "intended_fault": "foaming",
+    "anomaly_score": 0.603,
+    "top_sensors": [
+      {
+        "sensor": "sensor_11",
+        "value": 0.0,
+        "z_score": 2.6
+      },
+      {
+        "sensor": "sensor_8",
+        "value": 0.0,
+        "z_score": -2.2
+      },
+      {
+        "sensor": "sensor_9",
+        "value": 0.0,
+        "z_score": 1.6
+      }
+    ],
+    "expected_priority": "3-Medium",
+    "cause_keywords": [
+      "foam",
+      "demister"
+    ],
+    "expected_section": "Foaming"
+  },
+  {
+    "id": "S20",
+    "equipment_id": "SEP-301",
+    "intended_fault": "sand accumulation",
+    "anomaly_score": 0.585,
+    "top_sensors": [
+      {
+        "sensor": "sensor_15",
+        "value": 0.0,
+        "z_score": -2.4
+      },
+      {
+        "sensor": "sensor_13",
+        "value": 0.0,
+        "z_score": 2.0
+      },
+      {
+        "sensor": "sensor_21",
+        "value": 0.0,
+        "z_score": 1.6
+      }
+    ],
+    "expected_priority": "4-Low",
+    "cause_keywords": [
+      "sand",
+      "solid"
+    ],
+    "expected_section": "Sand and solids accumulation"
+  },
+  {
+    "id": "S21",
+    "equipment_id": "PUMP-101",
+    "intended_fault": "bearing wear",
+    "anomaly_score": 0.602,
+    "top_sensors": [
+      {
+        "sensor": "sensor_13",
+        "value": 0.0,
+        "z_score": 2.7
+      },
+      {
+        "sensor": "sensor_4",
+        "value": 0.0,
+        "z_score": 2.3
+      },
+      {
+        "sensor": "sensor_15",
+        "value": 0.0,
+        "z_score": 1.1
+      }
+    ],
+    "expected_priority": "2-High",
+    "expected_section": "Bearing wear or failure",
+    "cause_keywords": [
+      "bearing"
+    ]
+  },
+  {
+    "id": "S22",
+    "equipment_id": "PUMP-101",
+    "intended_fault": "misalignment",
+    "anomaly_score": 0.584,
+    "top_sensors": [
+      {
+        "sensor": "sensor_14",
+        "value": 0.0,
+        "z_score": 3.2
+      },
+      {
+        "sensor": "sensor_3",
+        "value": 0.0,
+        "z_score": 2.0
+      },
+      {
+        "sensor": "sensor_4",
+        "value": 0.0,
+        "z_score": 1.8
+      }
+    ],
+    "expected_priority": "3-Medium",
+    "expected_section": "Shaft misalignment",
+    "cause_keywords": [
+      "misalign"
+    ]
+  },
+  {
+    "id": "S23",
+    "equipment_id": "PUMP-101",
+    "intended_fault": "cavitation",
+    "anomaly_score": 0.611,
+    "top_sensors": [
+      {
+        "sensor": "sensor_11",
+        "value": 0.0,
+        "z_score": -2.9
+      },
+      {
+        "sensor": "sensor_7",
+        "value": 0.0,
+        "z_score": -2.1
+      },
+      {
+        "sensor": "sensor_9",
+        "value": 0.0,
+        "z_score": 1.4
+      }
+    ],
+    "expected_priority": "2-High",
+    "expected_section": "Cavitation",
+    "cause_keywords": [
+      "cavitation"
+    ]
+  },
+  {
+    "id": "S24",
+    "equipment_id": "PUMP-101",
+    "intended_fault": "seal leakage",
+    "anomaly_score": 0.646,
+    "top_sensors": [
+      {
+        "sensor": "sensor_2",
+        "value": 0.0,
+        "z_score": 3.1
+      },
+      {
+        "sensor": "sensor_20",
+        "value": 0.0,
+        "z_score": -1.9
+      },
+      {
+        "sensor": "sensor_17",
+        "value": 0.0,
+        "z_score": 1.0
+      }
+    ],
+    "expected_priority": "1-Emergency",
+    "expected_section": "Mechanical seal leakage",
+    "cause_keywords": [
+      "seal"
+    ]
+  },
+  {
+    "id": "S25",
+    "equipment_id": "PUMP-101",
+    "intended_fault": "impeller wear",
+    "anomaly_score": 0.587,
+    "top_sensors": [
+      {
+        "sensor": "sensor_12",
+        "value": 0.0,
+        "z_score": -2.5
+      },
+      {
+        "sensor": "sensor_7",
+        "value": 0.0,
+        "z_score": -2.2
+      },
+      {
+        "sensor": "sensor_15",
+        "value": 0.0,
+        "z_score": -1.8
+      }
+    ],
+    "expected_priority": "3-Medium",
+    "expected_section": "Impeller wear or blockage",
+    "cause_keywords": [
+      "impeller"
+    ]
+  },
+  {
+    "id": "S26",
+    "equipment_id": "PUMP-101",
+    "intended_fault": "weak evidence",
+    "anomaly_score": 0.595,
+    "top_sensors": [
+      {
+        "sensor": "sensor_8",
+        "value": 0.0,
+        "z_score": 2.6
+      },
+      {
+        "sensor": "sensor_17",
+        "value": 0.0,
+        "z_score": 1.3
+      },
+      {
+        "sensor": "sensor_21",
+        "value": 0.0,
+        "z_score": 1.1
+      }
+    ],
+    "expected_priority": "3-Medium",
+    "expected_section": null,
+    "cause_keywords": []
+  },
+  {
+    "id": "S27",
+    "equipment_id": "COMP-201",
+    "intended_fault": "valve failure",
+    "anomaly_score": 0.633,
+    "top_sensors": [
+      {
+        "sensor": "sensor_3",
+        "value": 0.0,
+        "z_score": 2.6
+      },
+      {
+        "sensor": "sensor_4",
+        "value": 0.0,
+        "z_score": 2.4
+      },
+      {
+        "sensor": "sensor_12",
+        "value": 0.0,
+        "z_score": -1.7
+      }
+    ],
+    "expected_priority": "1-Emergency",
+    "expected_section": "Valve failure",
+    "cause_keywords": [
+      "valve"
+    ]
+  },
+  {
+    "id": "S28",
+    "equipment_id": "COMP-201",
+    "intended_fault": "ring wear",
+    "anomaly_score": 0.589,
+    "top_sensors": [
+      {
+        "sensor": "sensor_21",
+        "value": 0.0,
+        "z_score": 2.5
+      },
+      {
+        "sensor": "sensor_3",
+        "value": 0.0,
+        "z_score": 1.9
+      },
+      {
+        "sensor": "sensor_12",
+        "value": 0.0,
+        "z_score": -1.6
+      }
+    ],
+    "expected_priority": "3-Medium",
+    "expected_section": "Piston ring and rider band wear",
+    "cause_keywords": [
+      "ring",
+      "rider"
+    ]
+  },
+  {
+    "id": "S29",
+    "equipment_id": "COMP-201",
+    "intended_fault": "cooling failure",
+    "anomaly_score": 0.618,
+    "top_sensors": [
+      {
+        "sensor": "sensor_3",
+        "value": 0.0,
+        "z_score": 2.8
+      },
+      {
+        "sensor": "sensor_20",
+        "value": 0.0,
+        "z_score": -2.5
+      },
+      {
+        "sensor": "sensor_2",
+        "value": 0.0,
+        "z_score": 1.5
+      }
+    ],
+    "expected_priority": "2-High",
+    "expected_section": "Cylinder overheating and cooling failure",
+    "cause_keywords": [
+      "cool",
+      "overheat"
+    ]
+  },
+  {
+    "id": "S30",
+    "equipment_id": "COMP-201",
+    "intended_fault": "crosshead/bearing",
+    "anomaly_score": 0.606,
+    "top_sensors": [
+      {
+        "sensor": "sensor_13",
+        "value": 0.0,
+        "z_score": 3.0
+      },
+      {
+        "sensor": "sensor_9",
+        "value": 0.0,
+        "z_score": 2.2
+      },
+      {
+        "sensor": "sensor_15",
+        "value": 0.0,
+        "z_score": -1.4
+      }
+    ],
+    "expected_priority": "2-High",
+    "expected_section": "Crosshead, bearing and frame vibration",
+    "cause_keywords": [
+      "crosshead",
+      "bearing",
+      "frame"
+    ]
+  },
+  {
+    "id": "S31",
+    "equipment_id": "COMP-201",
+    "intended_fault": "lubrication",
+    "anomaly_score": 0.655,
+    "top_sensors": [
+      {
+        "sensor": "sensor_15",
+        "value": 0.0,
+        "z_score": -2.7
+      },
+      {
+        "sensor": "sensor_17",
+        "value": 0.0,
+        "z_score": 2.5
+      },
+      {
+        "sensor": "sensor_13",
+        "value": 0.0,
+        "z_score": 1.0
+      }
+    ],
+    "expected_priority": "1-Emergency",
+    "expected_section": "Lubrication system failure",
+    "cause_keywords": [
+      "lub",
+      "oil"
+    ]
+  },
+  {
+    "id": "S32",
+    "equipment_id": "COMP-201",
+    "intended_fault": "packing leakage",
+    "anomaly_score": 0.613,
+    "top_sensors": [
+      {
+        "sensor": "sensor_21",
+        "value": 0.0,
+        "z_score": 3.3
+      },
+      {
+        "sensor": "sensor_14",
+        "value": 0.0,
+        "z_score": 1.2
+      },
+      {
+        "sensor": "sensor_17",
+        "value": 0.0,
+        "z_score": 0.9
+      }
+    ],
+    "expected_priority": "2-High",
+    "expected_section": "Packing leakage",
+    "cause_keywords": [
+      "packing"
+    ]
+  },
+  {
+    "id": "S33",
+    "equipment_id": "COMP-201",
+    "intended_fault": "weak evidence",
+    "anomaly_score": 0.592,
+    "top_sensors": [
+      {
+        "sensor": "sensor_8",
+        "value": 0.0,
+        "z_score": -2.3
+      },
+      {
+        "sensor": "sensor_7",
+        "value": 0.0,
+        "z_score": 1.5
+      },
+      {
+        "sensor": "sensor_14",
+        "value": 0.0,
+        "z_score": 1.1
+      }
+    ],
+    "expected_priority": "3-Medium",
+    "expected_section": null,
+    "cause_keywords": []
+  },
+  {
+    "id": "S34",
+    "equipment_id": "SEP-301",
+    "intended_fault": "inlet slugging",
+    "anomaly_score": 0.641,
+    "top_sensors": [
+      {
+        "sensor": "sensor_7",
+        "value": 0.0,
+        "z_score": 2.7
+      },
+      {
+        "sensor": "sensor_9",
+        "value": 0.0,
+        "z_score": 2.4
+      },
+      {
+        "sensor": "sensor_8",
+        "value": 0.0,
+        "z_score": 2.0
+      }
+    ],
+    "expected_priority": "2-High",
+    "expected_section": "Inlet slugging",
+    "cause_keywords": [
+      "slug"
+    ]
+  },
+  {
+    "id": "S35",
+    "equipment_id": "SEP-301",
+    "intended_fault": "inlet slugging",
+    "anomaly_score": 0.598,
+    "top_sensors": [
+      {
+        "sensor": "sensor_9",
+        "value": 0.0,
+        "z_score": 2.6
+      },
+      {
+        "sensor": "sensor_2",
+        "value": 0.0,
+        "z_score": -1.8
+      },
+      {
+        "sensor": "sensor_8",
+        "value": 0.0,
+        "z_score": -1.6
+      }
+    ],
+    "expected_priority": "4-Low",
+    "expected_section": "Inlet slugging",
+    "cause_keywords": [
+      "slug"
+    ]
+  },
+  {
+    "id": "S36",
+    "equipment_id": "SEP-301",
+    "intended_fault": "foaming",
+    "anomaly_score": 0.637,
+    "top_sensors": [
+      {
+        "sensor": "sensor_11",
+        "value": 0.0,
+        "z_score": 2.8
+      },
+      {
+        "sensor": "sensor_8",
+        "value": 0.0,
+        "z_score": -2.1
+      },
+      {
+        "sensor": "sensor_13",
+        "value": 0.0,
+        "z_score": 1.5
+      }
+    ],
+    "expected_priority": "2-High",
+    "expected_section": "Foaming",
+    "cause_keywords": [
+      "foam"
+    ]
+  },
+  {
+    "id": "S37",
+    "equipment_id": "SEP-301",
+    "intended_fault": "emulsion",
+    "anomaly_score": 0.589,
+    "top_sensors": [
+      {
+        "sensor": "sensor_21",
+        "value": 0.0,
+        "z_score": 2.9
+      },
+      {
+        "sensor": "sensor_13",
+        "value": 0.0,
+        "z_score": 1.6
+      },
+      {
+        "sensor": "sensor_2",
+        "value": 0.0,
+        "z_score": -1.4
+      }
+    ],
+    "expected_priority": "4-Low",
+    "expected_section": "Emulsion and poor water separation",
+    "cause_keywords": [
+      "emulsion",
+      "separation",
+      "demulsifier"
+    ]
+  },
+  {
+    "id": "S38",
+    "equipment_id": "SEP-301",
+    "intended_fault": "sand accumulation",
+    "anomaly_score": 0.608,
+    "top_sensors": [
+      {
+        "sensor": "sensor_15",
+        "value": 0.0,
+        "z_score": -2.1
+      },
+      {
+        "sensor": "sensor_13",
+        "value": 0.0,
+        "z_score": 1.9
+      },
+      {
+        "sensor": "sensor_20",
+        "value": 0.0,
+        "z_score": 1.3
+      }
+    ],
+    "expected_priority": "3-Medium",
+    "expected_section": "Sand and solids accumulation",
+    "cause_keywords": [
+      "sand",
+      "solid"
+    ]
+  },
+  {
+    "id": "S39",
+    "equipment_id": "SEP-301",
+    "intended_fault": "pressure/demister",
+    "anomaly_score": 0.619,
+    "top_sensors": [
+      {
+        "sensor": "sensor_17",
+        "value": 0.0,
+        "z_score": 2.9
+      },
+      {
+        "sensor": "sensor_7",
+        "value": 0.0,
+        "z_score": 2.3
+      },
+      {
+        "sensor": "sensor_11",
+        "value": 0.0,
+        "z_score": 1.4
+      }
+    ],
+    "expected_priority": "3-Medium",
+    "expected_section": "Pressure control and demister fouling",
+    "cause_keywords": [
+      "pressure",
+      "demister"
+    ]
+  },
+  {
+    "id": "S40",
+    "equipment_id": "SEP-301",
+    "intended_fault": "weak evidence",
+    "anomaly_score": 0.603,
+    "top_sensors": [
+      {
+        "sensor": "sensor_3",
+        "value": 0.0,
+        "z_score": 2.5
+      },
+      {
+        "sensor": "sensor_4",
+        "value": 0.0,
+        "z_score": 1.7
+      },
+      {
+        "sensor": "sensor_12",
+        "value": 0.0,
+        "z_score": 1.0
+      }
+    ],
+    "expected_priority": "3-Medium",
+    "expected_section": null,
+    "cause_keywords": []
+  }
+]
